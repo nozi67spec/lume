@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f0e8">
+<title>LUMÉ — авторские свечи ручной работы</title>
+<style>
+:root{--ink:#302a25;--muted:#766b61;--cream:#f6f0e8;--paper:#fffdf9;--sand:#e8d9c7;--clay:#b98262;--line:#e7ddd2;--green:#6e7661}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#f6f0e8ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:27px;letter-spacing:.18em;font-weight:bold}.links{display:flex;gap:19px;align-items:center;font:12px Arial,sans-serif;letter-spacing:.04em;color:#62574d}.links a:hover{color:var(--clay)}.cart-pill{border:1px solid var(--line);border-radius:30px;padding:10px 14px;white-space:nowrap}
+.menu{display:none;background:none;border:0;font-size:24px}
+.hero{padding:72px 0 82px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:54px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.2em;color:var(--clay);text-transform:uppercase}.hero h1{font-size:clamp(44px,6vw,76px);line-height:.98;font-weight:normal;letter-spacing:-.045em;margin:20px 0}.hero p{font-size:19px;line-height:1.65;color:var(--muted);max-width:510px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border:1px solid var(--ink);background:var(--ink);color:white;border-radius:2px;font:12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.btn.secondary{background:transparent;color:var(--ink)}.btn:hover{opacity:.82}
+.hero-art{min-height:490px;position:relative;background:linear-gradient(145deg,#e6d4c0,#c9a98d);overflow:hidden;display:grid;place-items:center}.hero-art:before{content:"";position:absolute;width:72%;height:72%;border-radius:50%;background:#f1e7da;top:12%;left:14%;filter:blur(1px)}.hero-art:after{content:"";position:absolute;width:44%;height:51%;bottom:11%;left:28%;border-radius:48% 48% 12% 12%;background:linear-gradient(90deg,#b78b6c,#e9d7c1 45%,#b78b6c);box-shadow:22px 24px 45px #70533d55}.candle{position:absolute;z-index:1;bottom:34%;left:50%;transform:translateX(-50%);width:3px;height:65px;background:#514239}.flame{position:absolute;z-index:2;bottom:calc(34% + 63px);left:50%;width:16px;height:27px;transform:translateX(-50%);border-radius:60% 40% 60% 40%;background:#e9a45d;filter:blur(.3px)}.hero-stamp{position:absolute;z-index:3;bottom:25px;right:25px;color:#fff8ef;font-size:13px;letter-spacing:.18em}
+section{padding:78px 0;border-top:1px solid var(--line)}.section-head{max-width:690px;margin-bottom:34px}.section-head h2{font-size:clamp(34px,4vw,50px);font-weight:normal;letter-spacing:-.035em;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7;font-size:16px}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feature{padding:24px;background:var(--paper);border:1px solid var(--line);min-height:175px}.feature .num{font-size:13px;color:var(--clay)}.feature h3{font-size:20px;font-weight:normal;margin:22px 0 8px}.feature p{font:14px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}.filter{padding:10px 15px;border:1px solid var(--line);background:transparent;border-radius:30px;cursor:pointer;font:12px Arial,sans-serif;color:var(--muted)}.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:white}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:var(--paper);border:1px solid var(--line)}.product-art{height:230px;display:grid;place-items:center;background:linear-gradient(135deg,#eadccc,#d8c2ad);position:relative;overflow:hidden}.product-art:before{content:"";width:118px;height:138px;border-radius:13px 13px 23px 23px;background:linear-gradient(90deg,#b48c6e,#f3e7d7 48%,#bd9679);box-shadow:14px 18px 28px #70533d44}.product-art:after{content:"";position:absolute;width:3px;height:35px;background:#5d4a3c;top:42px;left:50%}.product-art span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:9px Arial,sans-serif;letter-spacing:.2em;color:#715b4c;z-index:1}.product-info{padding:19px}.product-info h3{font-size:21px;font-weight:normal;margin:0 0 7px}.product-info p{font:13px/1.5 Arial,sans-serif;color:var(--muted);min-height:39px}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.price{font-size:18px}.add{border:1px solid var(--ink);background:transparent;padding:10px 13px;cursor:pointer;font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}.add:hover{background:var(--ink);color:white}
+.price-table{width:100%;border-collapse:collapse;background:var(--paper);font:14px Arial,sans-serif}.price-table th,.price-table td{text-align:left;padding:17px;border-bottom:1px solid var(--line)}.price-table th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:normal}.price-note{font:12px Arial,sans-serif;color:var(--muted);margin-top:14px}
+.order-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start}.order-aside{background:#e8d9c7;padding:34px;min-height:300px}.order-aside h3{font-size:29px;font-weight:normal;margin:0 0 14px}.order-aside p{color:#6d5e51;line-height:1.7}.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--paper);padding:13px;color:var(--ink);outline:none}.field textarea{min-height:110px;resize:vertical}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.story-art{min-height:360px;background:linear-gradient(145deg,#d5bda5,#a8876e);display:grid;place-items:center;color:#fff8ef;font-size:13px;letter-spacing:.2em}.story-copy blockquote{margin:0;font-size:22px;line-height:1.6}.story-copy p{color:var(--muted);line-height:1.7}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.review{background:var(--paper);border:1px solid var(--line);padding:25px}.stars{color:var(--clay);letter-spacing:.15em}.review p{font-size:17px;line-height:1.6;min-height:90px}.review strong{font:12px Arial,sans-serif;letter-spacing:.04em}
+.checkout{display:grid;grid-template-columns:1fr .8fr;gap:30px}.cart-box,.contact-box{padding:28px;background:var(--paper);border:1px solid var(--line)}.cart-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font:14px Arial,sans-serif}.cart-row button{border:0;background:none;color:var(--clay);cursor:pointer}.total{display:flex;justify-content:space-between;padding:20px 0;font-size:20px}.contact-box h3{font-size:25px;font-weight:normal;margin-top:0}.contact-box p{font:14px/1.8 Arial,sans-serif;color:var(--muted)}
+footer{padding:34px 0;background:#302a25;color:#f6f0e8;font:11px Arial,sans-serif;letter-spacing:.1em}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.notice{font:12px Arial,sans-serif;color:var(--muted);margin-top:16px}
+@media(max-width:850px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding-top:48px;gap:30px}.hero-art{min-height:370px}.features{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.order-grid,.story,.checkout{grid-template-columns:1fr}.reviews{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{min-height:66px}.links{top:66px}.hero{padding:42px 0 55px}.hero-art{min-height:310px}.features,.products,.reviews{grid-template-columns:1fr}section{padding:58px 0}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.price-table th,.price-table td{padding:12px 8px;font-size:12px}.product-art{height:210px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home">LUMÉ</a>
+<button class="menu" id="menu" aria-label="Открыть меню">☰</button>
+<nav class="links" id="links">
+<a href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#price">Прайс</a><a href="#about">О нас</a><a href="#custom">Индивидуальный заказ</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+</nav><a class="cart-pill" href="#contacts">Корзина · <span id="cart-count">0</span></a>
+</div></header>
+<main>
+<div class="wrap hero" id="home">
+<div><div class="eyebrow">LUMÉ · свечи ручной работы</div><h1>Создаём уют<br>своими руками</h1><p>Авторские ароматические свечи, созданные вручную с любовью к каждой детали.</p><div class="actions"><a class="btn" href="#catalog">Выбрать свечу</a><a class="btn secondary" href="#custom">Заказать сейчас</a></div></div>
+<div class="hero-art" aria-label="Декоративная иллюстрация свечи"><i class="candle"></i><i class="flame"></i><span class="hero-stamp">MADE WITH CARE · LUMÉ</span></div>
+</div>
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">Почему LUMÉ</div><h2>Тепло, которое чувствуется в деталях</h2><p>Мы создаём свечи небольшими партиями, чтобы в каждом изделии сохранялись внимание, характер и ощущение вещи, сделанной специально для вас.</p></div>
+<div class="features">
+<div class="feature"><span class="num">01</span><h3>Ручная работа</h3><p>Каждая свеча проходит через наши руки и получает время на аккуратное застывание.</p></div>
+<div class="feature"><span class="num">02</span><h3>Индивидуальный подход</h3><p>Подберём аромат, цвет и форму под повод, интерьер или настроение.</p></div>
+<div class="feature"><span class="num">03</span><h3>Уникальные ароматы</h3><p>Тёплая ваниль, лаванда, кокос и корица для разных ритмов дня.</p></div>
+<div class="feature"><span class="num">04</span><h3>Идеально для подарка</h3><p>Подарочная упаковка превращает небольшую свечу в знак внимания.</p></div>
+</div></div></section>
+<section id="catalog"><div class="wrap"><div class="section-head"><div class="eyebrow">Каталог LUMÉ</div><h2>Наши свечи</h2><p>Выберите готовую свечу или соберите собственную композицию.</p></div>
+<div class="filters" id="filters"><button class="filter active" data-cat="Все">Все</button><button class="filter" data-cat="Классические">Классические</button><button class="filter" data-cat="Ароматические">Ароматические</button><button class="filter" data-cat="Фигурные">Фигурные</button><button class="filter" data-cat="Подарочные наборы">Подарочные наборы</button></div>
+<div class="products" id="products"></div></div></section>
+<section id="price"><div class="wrap"><div class="section-head"><div class="eyebrow">Прозрачные условия</div><h2>Прайс</h2><p>Выберите основу, аромат и оформление. Финальная стоимость индивидуального заказа зависит от выбранных параметров.</p></div>
+<table class="price-table"><thead><tr><th>Категория</th><th>Стоимость</th><th>Что входит</th></tr></thead><tbody>
+<tr><td>Классическая свеча</td><td>от 1 500 ₸</td><td>Стеклянная баночка, базовое оформление</td></tr>
+<tr><td>Ароматическая свеча</td><td>от 2 000 ₸</td><td>Ваниль, лаванда, кокос или корица</td></tr>
+<tr><td>Фигурная свеча</td><td>от 1 200 ₸</td><td>Форма цветка или сердца</td></tr>
+<tr><td>Подарочный набор</td><td>от 3 500 ₸</td><td>Набор свечей и подарочная упаковка</td></tr>
+<tr><td>Индивидуальный заказ</td><td>По договорённости</td><td>Дизайн под ваш повод и пожелания</td></tr>
+</tbody></table><p class="price-note">Цены демонстрационные и могут быть изменены владельцем сайта.</p></div></section>
+<section id="custom"><div class="wrap"><div class="section-head"><div class="eyebrow">Индивидуальный заказ</div><h2>Создайте свою свечу</h2><p>Опишите идею, а мы поможем превратить её в свечу, которая подходит именно вам или вашему подарку.</p></div>
+<div class="order-grid"><div class="order-aside"><h3>Соберите идею</h3><p>Выберите параметры, которые важны для будущей свечи. Мы уточним детали и согласуем итоговую стоимость перед изготовлением.</p><div class="eyebrow">LUMÉ · MADE BY HAND</div></div>
+<form class="form" id="custom-form">
+<div class="field"><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Как к вам обращаться" required></div>
+<div class="field"><label for="phone">Контакт для связи</label><input id="phone" name="phone" placeholder="+7 ..." required></div>
+<div class="field"><label for="kind">Тип свечи</label><select id="kind"><option>Классическая</option><option>Ароматическая</option><option>Фигурная</option><option>Подарочный набор</option></select></div>
+<div class="field"><label for="scent">Аромат</label><select id="scent"><option>Ваниль</option><option>Лаванда</option><option>Кокос</option><option>Корица</option><option>Без аромата</option></select></div>
+<div class="field full"><label for="idea">Идея и пожелания</label><textarea id="idea" placeholder="Цвет, форма, упаковка, повод..."></textarea></div>
+<div class="field full"><button class="btn" type="submit">Отправить заявку</button><p class="notice">Форма подготовит сообщение WhatsApp. Укажите актуальный номер в настройках сайта (внизу файла).</p></div>
+</form></div></div></section>
+<section id="about"><div class="wrap story"><div class="story-art">LUMÉ · HANDMADE STUDIO</div><div class="story-copy"><div class="eyebrow">О LUMÉ</div><h2 style="font-size:42px;font-weight:normal">История LUMÉ</h2><blockquote>«Мы — небольшой студенческий проект, созданный из любви к творчеству и желанию делать повседневную жизнь уютнее. Каждая свеча изготавливается вручную, с вниманием к деталям и заботой о качестве. Для нас это не просто бизнес, а возможность превратить творческую идею в настоящее дело».</blockquote><p>Ручное изготовление · Наше рабочее пространство · Готовые изделия</p></div></div></section>
+<section id="reviews"><div class="wrap"><div class="section-head"><div class="eyebrow">Отклики</div><h2>Отзывы покупателей</h2><p>Демонстрационные карточки. Перед публикацией замените их реальными отзывами покупателей.</p></div><div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>«Очень уютная свеча, аромат мягкий и совсем не навязчивый.»</p><strong>АЛИНА РАХИМОВА</strong></div>
+<div class="review"><div class="stars">★★★★★</div><p>«Заказывала подарок и смогла выбрать цвет и упаковку под повод.»</p><strong>ЭЛИНА ЛИ</strong></div>
+<div class="review"><div class="stars">★★★★★</div><p>«Фигурная свеча красиво смотрится даже без зажигания.»</p><strong>ЕРДЕН ИРСЕМБЕТОВ</strong></div>
+</div></div></section>
+<section id="contacts"><div class="wrap"><div class="section-head"><div class="eyebrow">LUMÉ · на связи</div><h2>Корзина и контакты</h2><p>Проверьте количество товаров и отправьте нам сообщение. Мы уточним детали, упаковку и способ получения.</p></div>
+<div class="checkout"><div class="cart-box"><h3 style="font-weight:normal;margin-top:0">Ваша корзина</h3><div id="cart-items"><p class="notice">Пока здесь пусто. Выберите свечи в каталоге.</p></div><div class="total"><span>Итого</span><strong id="cart-total">0 ₸</strong></div><button class="btn" id="checkout">Оформить заказ</button></div>
+<div class="contact-box"><h3>Контакты</h3><p>WhatsApp<br><strong id="phone-display">+7 777 777 7777</strong><br><br>Instagram<br><strong>@lume.handmade</strong><br><br>Город доставки: [Указать город]<br>Доставка или самовывоз по договорённости.</p><p class="notice">Замените демонстрационные контакты на актуальные перед публикацией.</p></div></div></div></section>
+<div class="wrap" style="padding:40px 0 70px;text-align:center"><div class="eyebrow">Следующий шаг</div><h2 style="font-size:clamp(30px,4vw,48px);font-weight:normal">Пусть дома станет теплее</h2><p style="color:var(--muted)">Выберите готовую свечу или расскажите нам о своей идее.</p><a class="btn" href="#catalog">Выбрать свечу</a> <a class="btn secondary" href="#custom">Создать свою свечу</a></div>
+</main>
+<footer><div class="wrap footer-inner"><span>LUMÉ · СВЕЧИ РУЧНОЙ РАБОТЫ</span><span>ТЕПЛО В КАЖДОЙ ДЕТАЛИ</span><span>© LUMÉ</span></div></footer>
+<script>
+/* НАСТРОЙКИ ВЛАДЕЛЬЦА: замените номер и данные товаров на свои. */
+const WHATSAPP_NUMBER = "77777777777"; // только цифры, международный формат
+const products = [
+ {id:1,name:"Тёплая ваниль",cat:"Ароматические",desc:"Мягкий сладкий аромат для спокойного вечера.",price:2000},
+ {id:2,name:"Лавандовый вечер",cat:"Ароматические",desc:"Нежный цветочный аромат и уютная атмосфера.",price:2000},
+ {id:3,name:"Классика LUMÉ",cat:"Классические",desc:"Лаконичная свеча в стеклянной баночке.",price:1500},
+ {id:4,name:"Цветок",cat:"Фигурные",desc:"Декоративная свеча в форме цветка.",price:1200},
+ {id:5,name:"Кокосовое облако",cat:"Ароматические",desc:"Лёгкий кокосовый аромат.",price:2000},
+ {id:6,name:"Подарочный набор",cat:"Подарочные наборы",desc:"Набор свечей с подарочным оформлением.",price:3500}
+];
+let cart = {};
+const money = n => n.toLocaleString("ru-RU")+" ₸";
+function renderProducts(cat="Все"){
+ const list = products.filter(p=>cat==="Все"||p.cat===cat);
+ document.getElementById("products").innerHTML = list.map(p=>`<article class="product"><div class="product-art"><span>LUMÉ</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">В корзину</button></div></div></article>`).join("");
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function removeFromCart(id){delete cart[id];renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart);
+ document.getElementById("cart-count").textContent=entries.reduce((s,[,q])=>s+q,0);
+ document.getElementById("cart-items").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cart-row"><span>${p.name} × ${q}</span><span>${money(p.price*q)} <button onclick="removeFromCart(${id})">Убрать</button></span></div>`}).join(""):'<p class="notice">Пока здесь пусто. Выберите свечи в каталоге.</p>';
+ document.getElementById("cart-total").textContent=money(entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0));
+}
+document.getElementById("filters").addEventListener("click",e=>{if(!e.target.matches("button"))return;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");renderProducts(e.target.dataset.cat)});
+document.getElementById("checkout").addEventListener("click",()=>{const entries=Object.entries(cart);if(!entries.length){alert("Корзина пока пуста.");return}const lines=entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return `${p.name} × ${q} — ${money(p.price*q)}`});const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);const msg=encodeURIComponent("Здравствуйте! Хочу оформить заказ LUMÉ:\n"+lines.join("\n")+"\nИтого: "+money(total));window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+msg,"_blank")});
+document.getElementById("custom-form").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target);const msg=encodeURIComponent(`Здравствуйте! Индивидуальный заказ LUMÉ.\nИмя: ${d.get("name")}\nКонтакт: ${d.get("phone")}\nТип: ${document.getElementById("kind").value}\nАромат: ${document.getElementById("scent").value}\nПожелания: ${document.getElementById("idea").value}`);window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+msg,"_blank")});
+document.getElementById("menu").addEventListener("click",()=>document.getElementById("links").classList.toggle("open"));
+document.querySelectorAll("#links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("links").classList.remove("open")));
+renderProducts();renderCart();
+</script>
+</body></html>
